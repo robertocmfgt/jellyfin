@@ -3,6 +3,10 @@ services:
     # Variant 1 (DEFAULT): CPU-only transcoding
     image: lscr.io/linuxserver/jellyfin:latest
     container_name: jellyfin
+    # Backup to Plex: never use more than half of this guest's 8 cores,
+    # and give way to everything else (default weight is 1024).
+    cpus: 4.0
+    cpu_shares: 256
     environment:
       - PUID=${PUID}
       - PGID=${PGID}
